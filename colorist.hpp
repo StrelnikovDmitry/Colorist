@@ -3,6 +3,7 @@
 
 #include <string>
 #include <charconv>
+#include <algorithm>
 
 class Color {
     private:
@@ -12,18 +13,19 @@ class Color {
         double a;
 
     public:
-        Color(double vr, double vg, double vb) {
-            r = vr;
-            g = vg;
-            b = vb;
-            a = 1.0;
-        }
 
         Color(double vr, double vg, double vb, double va) {
-            r = vr;
-            g = vg;
-            b = vb;
-            a = va;
+            r = std::clamp(vr, 0.0, 1.0);
+            g = std::clamp(vg, 0.0, 1.0);
+            b = std::clamp(vb, 0.0, 1.0);
+            a = std::clamp(va, 0.0, 1.0);
+        }
+
+        Color(double vr, double vg, double vb) {
+            r = std::clamp(vr, 0.0, 1.0);
+            g = std::clamp(vg, 0.0, 1.0);
+            b = std::clamp(vb, 0.0, 1.0);
+            a = 1.0;
         }
 
         std::string toHex() {
