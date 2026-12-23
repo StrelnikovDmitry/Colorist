@@ -25,6 +25,14 @@ class Color {
             b = vb;
             a = va;
         }
+
+        std::string toHex() {
+            char buffer[16];
+            auto [ptr, er] = std::to_chars(buffer, buffer + 8, (u_int32_t(r*255)*16777216 + u_int32_t(g*255)*65536 + u_int32_t(b*255)*256 + u_int32_t(a*255)), 16);
+            if (er == std::errc()) {
+                return std::string(buffer, ptr);
+            }
+        }
 };
 
 #endif
