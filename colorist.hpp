@@ -1,6 +1,7 @@
 #ifndef COLORIST
 #define COLORIST
 
+#include <exception>
 #include <stdexcept>
 #include <string>
 #include <charconv>
@@ -83,7 +84,7 @@ class Color {
                 }
                 // IDK what could you possibly do to be in here
                 else {
-                    return "ERROR: buffer is to small";
+                    throw std::runtime_error("Unknown Error in toHex function");
                 }
             }
         }
