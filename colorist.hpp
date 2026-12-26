@@ -1,10 +1,13 @@
 #ifndef COLORIST
 #define COLORIST
 
+#include <stdexcept>
 #include <string>
 #include <charconv>
 #include <algorithm>
+#include <string_view>
 #include <sys/types.h>
+#include <system_error>
 
 class Color {
     private:
@@ -39,6 +42,25 @@ class Color {
             g = std::clamp(vg, 0.0, 1.0);
             b = std::clamp(vb, 0.0, 1.0);
             a = 1.0;
+        }
+
+        Color(std::string str) {
+            if (str.length() == 8) {
+                u_int32_t number;
+                auto [ptr, er] = std::from_chars(str.data(), str.data() + 8, number, 16);
+                if (er == std::errc()) {
+                    r = static_cast<double>(number / u_int32_t(16777216)) / 255;
+                    number %= u_int32_t(16777216);
+                    g = static_cast<double>(number / u_int32_t(65536)) / 255;
+                    number %= u_int32_t(65536);
+                    b = static_cast<double>(number / u_int32_t(256)) / 255;
+                    number %= u_int32_t(256);
+                    a = static_cast<double>(number) / 255;
+                }
+            }
+            else {
+                throw std::invalid_argument("Hex code can contain only 8 letters.");
+            }
         }
 
         std::string toHex() {
