@@ -30,6 +30,22 @@ class Color {
         }
 
     public:
+        
+        double R() {
+            return r;
+        }
+
+        double G() {
+            return g;
+        }
+
+        double B() {
+            return b;
+        }
+
+        double A() {
+            return a;
+        }
 
         Color(double vr, double vg, double vb, double va) {
             r = std::clamp(vr, 0.0, 1.0);
