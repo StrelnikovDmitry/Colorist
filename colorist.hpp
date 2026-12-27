@@ -1,6 +1,7 @@
 #ifndef COLORIST
 #define COLORIST
 
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <charconv>
@@ -112,6 +113,30 @@ class Color {
                 else {
                     throw std::runtime_error("Unknown Error in toHex function");
                 }
+            }
+        }
+
+        // lightness
+        double L() {
+            return (max() + min()) / 2;
+        }
+
+        // saturation
+        double S() {
+            return delta() / (1 - std::abs(2*L() - 1));
+        }
+
+        // hue
+        int H() {
+            double c_max = max();
+            if (c_max == r) {
+                return std::round( 60 * std::fmod( ( g-b ) / delta(), 6 ) );
+            }
+            else if (c_max == g) {
+                return round( 60 * ( ( ( b-r )/delta() ) + 2) );
+            }
+            else {
+                return round( 60 * ( ( ( r-g ) / delta() ) + 4) );
             }
         }
 };
