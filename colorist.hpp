@@ -1,12 +1,10 @@
 #ifndef COLORIST
 #define COLORIST
 
-#include <exception>
 #include <stdexcept>
 #include <string>
 #include <charconv>
 #include <algorithm>
-#include <string_view>
 #include <sys/types.h>
 #include <system_error>
 
@@ -29,8 +27,20 @@ class Color {
             return len;
         }
 
+        double max() {
+            return std::max({r, g, b});
+        }
+
+        double min() {
+            return std::min({r, g, b});
+        }
+
+        double delta() {
+            return max() - min();
+        }
+
     public:
-        
+
         double R() {
             return r;
         }
