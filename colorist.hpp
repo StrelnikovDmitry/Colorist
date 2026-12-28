@@ -72,18 +72,19 @@ class Color {
             a = 1.0;
         }
 
-        Color(std::string str) {
+        static Color fromHex(std::string str) {
             if (str.length() == 8) {
                 u_int32_t number;
                 auto [ptr, er] = std::from_chars(str.data(), str.data() + 8, number, 16);
                 if (er == std::errc()) {
-                    r = static_cast<double>(number / u_int32_t(16777216)) / 255;
+                    double vr = static_cast<double>(number / u_int32_t(16777216)) / 255;
                     number %= u_int32_t(16777216);
-                    g = static_cast<double>(number / u_int32_t(65536)) / 255;
+                    double vg = static_cast<double>(number / u_int32_t(65536)) / 255;
                     number %= u_int32_t(65536);
-                    b = static_cast<double>(number / u_int32_t(256)) / 255;
+                    double vb = static_cast<double>(number / u_int32_t(256)) / 255;
                     number %= u_int32_t(256);
-                    a = static_cast<double>(number) / 255;
+                    double va = static_cast<double>(number) / 255;
+                    return Color(vr, vg, vb, va);
                 }
             }
             else {
