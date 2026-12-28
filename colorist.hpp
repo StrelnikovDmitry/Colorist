@@ -92,7 +92,7 @@ class Color {
             if (str.length() == 8) {
                 u_int32_t number;
                 auto [ptr, er] = std::from_chars(str.data(), str.data() + 8, number, 16);
-                if (er == std::errc()) {
+                if (er == std::errc() && ptr == str.data() + 8) {
                     double vr = static_cast<double>(number / u_int32_t(16777216)) / 255;
                     number %= u_int32_t(16777216);
                     double vg = static_cast<double>(number / u_int32_t(65536)) / 255;
