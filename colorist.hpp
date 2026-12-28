@@ -215,7 +215,9 @@ class Color {
         }
 
         Color getLighterBy(double n) {
-            return Color::fromHSL(H(), S(), std::clamp( (L() + n), 0.0, 1.0 ) );
+            Color cl = Color::fromHSL(H(), S(), std::clamp( (L() + n), 0.0, 1.0 ) );
+            cl.setA(a);
+            return cl;
         }
 
         void lightenBy(double n) {
@@ -223,7 +225,9 @@ class Color {
         }
 
         Color getSaturatedBy(double n) {
-            return Color::fromHSL(H(), std::clamp( (S() + n), 0.0, 1.0 ), L());
+            Color cl = Color::fromHSL(H(), std::clamp( (S() + n), 0.0, 1.0 ), L());
+            cl.setA(a);
+            return cl;
         }
 
         void saturateBy(double n) {
