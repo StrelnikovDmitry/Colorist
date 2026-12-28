@@ -92,6 +92,51 @@ class Color {
             }
         }
 
+        static Color fromHSL(int H, double S, double L) {
+            // normalising
+            H = ((H % 360) + 360) % 360;
+            S = std::clamp(S, 0.0, 1.0);
+            L = std::clamp(L, 0.0, 1.0);
+
+            double C = ( 1 - std::abs( 2 * L - 1 ) ) * S;
+            double X = C * (1 - std::abs( std::fmod( H / 60.0, 2 ) - 1 ) );
+            double m = L - C/2;
+
+            double vr, vg, vb;
+            if (H < 60) {
+                vr = C;
+                vg = X;
+                vb = 0;
+            }
+            else if (H < 120) {
+                vr = X;
+                vg = C;
+                vb = 0;
+            }
+            else if (H < 180) {
+                vr = 0;
+                vg = C;
+                vb = X;
+            }
+            else if (H < 240) {
+                vr = 0;
+                vg = X;
+                vb = C;
+            }
+            else if (H < 300) {
+                vr = X;
+                vg = 0;
+                vb = C;
+            }
+            else {
+                vr = C;
+                vg = 0;
+                vb = X;
+            }
+
+            return Color(vr + m, vg + m, vb + m);
+        }
+
         std::string toHex() {
             // creating buffer
             char buffer[8] = {'0', '0', '0', '0', '0', '0', '0', '0'};
