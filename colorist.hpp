@@ -102,6 +102,9 @@ class Color {
                     double va = static_cast<double>(number) / 255;
                     return Color(vr, vg, vb, va);
                 }
+                else {
+                    throw std::invalid_argument("Error parsing string as a hexcode");
+                }
             }
             else {
                 throw std::invalid_argument("Hex code can contain only 8 letters.");
