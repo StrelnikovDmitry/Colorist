@@ -74,6 +74,12 @@ class Color {
             a = std::clamp(va, 0.0, 1.0);
         }
 
+        Color getOpaque() {
+            Color cl = *this;
+            cl.setA(1.0);
+            return cl;
+        }
+
         Color(double vr, double vg, double vb, double va) {
             r = std::clamp(vr, 0.0, 1.0);
             g = std::clamp(vg, 0.0, 1.0);
