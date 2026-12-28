@@ -201,6 +201,34 @@ class Color {
                 return round( 60 * ( ( ( r-g ) / delta() ) + 4) );
             }
         }
+
+        void setH(double vh) {
+            *this = Color::fromHSL(vh, S(), L());
+        }
+
+        void setS(double vs) {
+            *this = Color::fromHSL(H(), vs, L());
+        }
+
+        void setL(double vl) {
+            *this = Color::fromHSL(H(), S(), vl);
+        }
+
+        Color getLighterBy(double n) {
+            return Color::fromHSL(H(), S(), std::clamp( (L() + n), 0.0, 1.0 ) );
+        }
+
+        void lightenBy(double n) {
+            *this = getLighterBy(n);
+        }
+
+        Color getSaturatedBy(double n) {
+            return Color::fromHSL(H(), std::clamp( (S() + n), 0.0, 1.0 ), L());
+        }
+
+        void saturateBy(double n) {
+            *this = getSaturatedBy(n);
+        }
 };
 
 #endif
