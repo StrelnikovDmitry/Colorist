@@ -203,15 +203,21 @@ class Color {
         }
 
         void setH(double vh) {
-            *this = Color::fromHSL(vh, S(), L());
+            Color cl = Color::fromHSL(vh, S(), L());
+            cl.setA(a);
+            *this = cl;
         }
 
         void setS(double vs) {
-            *this = Color::fromHSL(H(), vs, L());
+            Color cl = Color::fromHSL(H(), vs, L());
+            cl.setA(a);
+            *this = cl;
         }
 
         void setL(double vl) {
-            *this = Color::fromHSL(H(), S(), vl);
+            Color cl = Color::fromHSL(H(), S(), vl);
+            cl.setA(a);
+            *this = cl;
         }
 
         Color getLighterBy(double n) {
