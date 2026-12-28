@@ -188,21 +188,34 @@ class Color {
 
         // saturation
         double S() {
-            return delta() / (1 - std::abs(2*L() - 1));
+            if (delta() == 0) {
+                return 0;
+            }
+            else {
+                return delta() / (1 - std::abs(2*L() - 1));
+            }
         }
 
         // hue
         int H() {
             double c_max = max();
+            // if color is gray
+            if (delta() == 0) {
+                return 0;
+            }
+
+            int h;
             if (c_max == r) {
-                return std::round( 60 * std::fmod( ( g-b ) / delta(), 6 ) );
+                h = std::round( 60 * std::fmod( ( g-b ) / delta(), 6 ) );
             }
             else if (c_max == g) {
-                return round( 60 * ( ( ( b-r )/delta() ) + 2) );
+                h = round( 60 * ( ( ( b-r )/delta() ) + 2) );
             }
             else {
-                return round( 60 * ( ( ( r-g ) / delta() ) + 4) );
+                h = round( 60 * ( ( ( r-g ) / delta() ) + 4) );
             }
+            // return normalised
+            return (h + 360) % 360;
         }
 
         void setH(double vh) {
