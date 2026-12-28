@@ -58,6 +58,22 @@ class Color {
             return a;
         }
 
+        void setR(double vr) {
+            r = std::clamp(vr, 0.0, 1.0);
+        }
+
+        void setG(double vg) {
+            g = std::clamp(vg, 0.0, 1.0);
+        }
+
+        void setB(double vb) {
+            b = std::clamp(vb, 0.0, 1.0);
+        }
+
+        void setA(double va) {
+            a = std::clamp(va, 0.0, 1.0);
+        }
+
         Color(double vr, double vg, double vb, double va) {
             r = std::clamp(vr, 0.0, 1.0);
             g = std::clamp(vg, 0.0, 1.0);
