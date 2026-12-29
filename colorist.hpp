@@ -261,6 +261,16 @@ class Color {
         void saturateBy(double n) {
             *this = getSaturatedBy(n);
         }
+
+        Color getRotatedHueBy(int n) {
+            Color cl = Color::fromHSL((H() + n + 360) % 360, S(), L());
+            cl.setA(a);
+            return cl;
+        }
+
+        void rotateHueBy(int n) {
+            *this = getRotatedHueBy(n);
+        }
 };
 
 #endif
